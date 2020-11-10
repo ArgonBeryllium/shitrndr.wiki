@@ -32,7 +32,7 @@ Function pointers pointing to the methods called when a given mouse button event
 #### init(const char* name, int w, int h, bool resizable) : void
 Initiates shitrndr, creates a window(`win`) with the given parameters as well as its renderer(`ren`). Note that this **doesn't** initiate the main loop.
 #### loop() : void
-Starts the main loop, which calls the `onRender()` function until the window is closed.
+Starts the main loop, which calls the `onRender()` function continuously until the window is closed.
 #### silentDefs() : void
 Changes every event function pointer to a blank delta function (`[](...){}`). Useful if you dislike cluttered consoles/are sane in any capacity.
 
@@ -50,6 +50,7 @@ The default function called when the mouse moves. Prints the mouse's coordinates
 The default function called on SDL events. Prints the event type.
 
 ---
+
 ## Internal functions
 Functions intended for **internal header use only**.
 #### loopCycle() : void
