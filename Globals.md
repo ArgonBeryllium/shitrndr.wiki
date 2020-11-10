@@ -54,4 +54,3 @@ The default function called on SDL events. Prints the event type.
 ## Internal functions
 Functions intended for **internal header use only**.
 #### loopCycle() : void
-Executes a single loop cycle/iteration.
