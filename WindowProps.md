@@ -33,4 +33,5 @@ Return the current pixel scale.
 
 ---
 ## Internal functions
+Functions intended for **internal header use only.**
 #### init(const uint32_t& w_, const uint32_t& h_) : void
