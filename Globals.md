@@ -8,6 +8,10 @@ A list of global variables and functions.
 The window created on init.
 #### ren : SDL_Renderer*
 `win`'s renderer.
+#### bg_col : SDL_Colour
+The colour used to clear the screen before every frame is drawn.
+
+---
 
 #### onRender(double delta, double time) : void*
 Function pointer pointing to the function called when a frame is rendered.
@@ -20,7 +24,7 @@ Function pointer pointing to the function called when an SDL_Event happens.
 Function pointers pointing to the methods called when a given keyboard event is detected.
 #### onMBDown(const uint8_t& but) : void*, onMBUp(const uint8_t& but) : void*
 Function pointers pointing to the methods called when a given mouse button event is detected.
-- but - The button index.
+- `but` - The button index.
 
 ---
 
@@ -29,9 +33,11 @@ Function pointers pointing to the methods called when a given mouse button event
 Initiates shitrndr, creates a window(`win`) with the given parameters as well as its renderer(`ren`). Note that this **doesn't** initiate the main loop.
 #### loop() : void
 Starts the main loop, which calls the `onRender()` function until the window is closed.
+#### silentDefs() : void
+Changes every event function pointer to a blank delta function (`[](...){}`). Useful if you dislike cluttered consoles/are sane in any capacity.
 
 ---
-
+### Event function pointers
 #### defOnRender(double d, double t) : void
 The default function called when a frame is rendered.
 #### defOnKey(const SDL_Keycode& key) : void
@@ -44,6 +50,7 @@ The default function called when the mouse moves. Prints the mouse's coordinates
 The default function called on SDL events. Prints the event type.
 
 ---
-
+## Internal functions
+Functions intended for **internal header use only**.
 #### loopCycle() : void
-Executes a single loop cycle/iteration. **For internal use only.**
+Executes a single loop cycle/iteration.
